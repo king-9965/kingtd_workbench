@@ -2030,7 +2030,15 @@ var s=["PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj4KPGhlYWQ+CjxtZXRhIGNoYXJz
 var bin=atob(s), bytes=new Uint8Array(bin.length);
 for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 var html=new TextDecoder("utf-8").decode(bytes);
-document.open();document.write(html);document.close();
+var doc=new DOMParser().parseFromString(html,"text/html");
+document.documentElement.replaceWith(doc.documentElement);
+var scripts=document.querySelectorAll("script");
+scripts.forEach(function(old){
+  var sc=document.createElement("script");
+  for(var j=0;j<old.attributes.length;j++)sc.setAttribute(old.attributes[j].name,old.attributes[j].value);
+  sc.textContent=old.textContent;
+  old.replaceWith(sc);
+});
 })();
 </script>
 </body>
